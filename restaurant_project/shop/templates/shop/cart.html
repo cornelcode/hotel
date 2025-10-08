@@ -1,0 +1,25 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+  <h2>Your Cart</h2>
+  <form method="post" action="{% url 'shop:cart_update' %}">{% csrf_token %}
+    <table class="table">
+      <thead><tr><th>Meal</th><th>Qty</th><th>Price</th><th>Line</th><th></th></tr></thead>
+      <tbody>
+        {% for it in items %}
+          <tr>
+            <td>{{ it.meal.name }}</td>
+            <td><input name="qty_{{ it.meal.id }}" type="number" min="1" value="{{ it.quantity }}" class="form-control" style="width:80px;"></td>
+            <td>${{ it.price }}</td>
+            <td>${{ it.line_total }}</td>
+            <td><a class="btn btn-sm btn-danger" href="{% url 'shop:cart_remove' it.meal.id %}">Remove</a></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="5">Your cart is empty.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <p><strong>Total: ${{ total }}</strong></p>
+    <button class="btn btn-primary" type="submit">Update</button>
+    <a class="btn btn-success" href="{% url 'shop:checkout' %}">Proceed to Checkout</a>
+  </form>
+{% endblock %}

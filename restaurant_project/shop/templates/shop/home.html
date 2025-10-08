@@ -1,0 +1,30 @@
+{% extends 'shop/base.html' %}
+{% block title %}Home - Restaurant{% endblock %}
+{% block content %}
+  <div class="jumbotron p-5 bg-light rounded">
+    <h1>Welcome to MyRestaurant</h1>
+    <p>Delicious meals delivered to your door.</p>
+    <a class="btn btn-primary" href="{% url 'shop:menu' %}">Order now</a>
+  </div>
+
+  <h3 class="mt-4">Featured</h3>
+  <div class="row">
+    {% for meal in featured %}
+      <div class="col-md-4">
+        <div class="card mb-3">
+          {% if meal.image %}<img src="{{ meal.image.url }}" class="card-img-top">{% endif %}
+          <div class="card-body">
+            <h5 class="card-title">{{ meal.name }}</h5>
+            <p class="card-text">{{ meal.description|truncatechars:80 }}</p>
+            <p><strong>${{ meal.price }}</strong></p>
+            <form method="post" action="{% url 'shop:add_cart' meal.id %}">{% csrf_token %}
+              <button class="btn btn-sm btn-success">Add to cart</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% empty %}
+      <p>No featured meals yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

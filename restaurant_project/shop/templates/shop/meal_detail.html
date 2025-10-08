@@ -1,0 +1,45 @@
+{% extends 'shop/base.html' %}
+{% block title %}{{ meal.name }}{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-6">
+    {% if meal.image %}
+      <img src="{{ meal.image.url }}" class="img-fluid rounded">
+    {% endif %}
+  </div>
+  <div class="col-md-6">
+    <h2>{{ meal.name }}</h2>
+    <p>{{ meal.description }}</p>
+    <p><strong>${{ meal.price }}</strong></p>
+
+    <form method="post" action="{% url 'shop:add_cart' meal.id %}">{% csrf_token %}
+      <div class="input-group mb-3" style="width:150px;">
+        <input type="number" name="qty" value="1" min="1" class="form-control">
+        <button class="btn btn-success">Add to Cart</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<hr>
+<h4>Reviews</h4>
+{% for r in reviews %}
+  <div class="border p-2 mb-2 rounded">
+    <strong>{{ r.user.username|default:"Anonymous" }}</strong>
+    <span class="text-warning">⭐{{ r.rating }}</span>
+    <p>{{ r.comment }}</p>
+  </div>
+{% empty %}
+  <p>No reviews yet.</p>
+{% endfor %}
+
+{% if user.is_authenticated %}
+  <h5>Leave a review</h5>
+  <form method="post">{% csrf_token %}
+    {{ review_form.as_p }}
+    <button class="btn btn-primary btn-sm">Submit Review</button>
+  </form>
+{% else %}
+  <p><a href="{% url 'login' %}?next={{ request.path }}">Login</a> to add a review.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'shop/base.html' %}
+{% block title %}Order Confirmation{% endblock %}
+{% block content %}
+  {% if order %}
+    <div class="alert alert-success">
+      <h3>Thank you for your order, {{ order.name }}!</h3>
+      <p>Your order #{{ order.id }} has been placed successfully.</p>
+      <p>Total amount: <strong>${{ order.total_price }}</strong></p>
+      <p>A confirmation email has been sent to <strong>{{ order.email }}</strong>.</p>
+    </div>
+  {% else %}
+    <p>No order information found.</p>
+  {% endif %}
+  <a href="{% url 'shop:menu' %}" class="btn btn-primary">Back to Menu</a>
+{% endblock %}

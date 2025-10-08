@@ -1,0 +1,67 @@
+{% extends 'shop/base.html' %}
+{% block title %}My Orders{% endblock %}
+{% block content %}
+
+<div class="container mt-5">
+  <div class="text-center mb-4">
+    <h1 class="fw-bold text-uppercase">My Orders</h1>
+    <p class="text-muted">A record of your delicious dining experiences 🍽️</p>
+  </div>
+
+  {% if orders %}
+    <div class="row">
+      {% for order in orders %}
+        <div class="col-md-6 col-lg-4 mb-4">
+          <div class="card shadow-lg border-0 rounded-4 overflow-hidden h-100">
+            
+            <!-- Beautiful background header -->
+            <div class="card-header border-0 p-0" style="height: 180px; background: url('https://images.unsplash.com/photo-1555992336-03a23c9d1f1d?auto=format&fit=crop&w=800&q=80') center/cover no-repeat;">
+              <div class="bg-dark bg-opacity-50 h-100 d-flex align-items-center justify-content-center">
+                <h5 class="text-white fw-bold mb-0">Order #{{ order.id }}</h5>
+              </div>
+            </div>
+
+            <div class="card-body p-4">
+              <h6 class="text-muted mb-1">{{ order.timestamp|date:"M d, Y - H:i" }}</h6>
+              <p class="mb-2">Status: <span class="badge bg-success">{{ order.get_status_display }}</span></p>
+
+              <ul class="list-unstyled mb-3">
+                {% for item in order.items.all %}
+                  <li class="d-flex align-items-center mb-2">
+                    {% if item.meal.image %}
+                      <img src="{{ item.meal.image.url }}" class="rounded-circle me-3" width="45" height="45" alt="{{ item.meal.name }}">
+                    {% else %}
+                      <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?auto=format&fit=crop&w=800&q=80" class="rounded-circle me-3" width="45" height="45" alt="Meal">
+                    {% endif %}
+                    <div>
+                      <strong>{{ item.meal.name }}</strong><br>
+                      <small class="text-muted">{{ item.quantity }} × ${{ item.meal.price }}</small>
+                    </div>
+                  </li>
+                {% endfor %}
+              </ul>
+
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="fw-bold fs-5">Total:</span>
+                <span class="fw-bold fs-5 text-primary">${{ order.total_price }}</span>
+              </div>
+            </div>
+
+            <div class="card-footer bg-light text-center py-3">
+              <small class="text-muted">Thank you for ordering with us 💖</small>
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="text-center py-5">
+      <img src="https://images.unsplash.com/photo-1600891963926-c4e381fb7edc?auto=format&fit=crop&w=800&q=80" class="img-fluid mb-4 rounded-4 shadow" style="max-width: 400px;" alt="Empty plate">
+      <h3 class="fw-bold">No Orders Yet</h3>
+      <p class="text-muted mb-4">You haven’t placed any orders yet. Explore our menu and enjoy your first meal with us!</p>
+      <a href="{% url 'shop:menu' %}" class="btn btn-primary btn-lg rounded-pill">Browse Menu 🍔</a>
+    </div>
+  {% endif %}
+</div>
+
+{% endblock %}
